@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Site cinematográfico com manutenção | VDS Gestão Inteligente</title>
+<meta name="description" content="Landing page ou site com movimento, menu que funciona e botão direto pro seu WhatsApp. Manutenção inclusa, a partir de 12x R$ 79. Feito por quem também roda os anúncios.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060418">
+<meta property="og:title" content="Seu site com movimento, a partir de 12x R$ 79">
+<meta property="og:description" content="Landing page ou site com manutenção inclusa. Feito por quem também roda os anúncios.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vdsmarketing.com.br/sites/">
+<link rel="canonical" href="https://vdsmarketing.com.br/sites/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800;900&family=Manrope:wght@400;500;600;700;800&display=swap">
+<!-- Pixel da Meta e GA4: colar aqui antes de rodar anúncio -->
+<style>
+:root{
+  --ink:#060418;--navy:#0b004d;--deep:#0a0830;--cyan:#1eebf1;--white:#fff;--paper:#eef1fb;
+  --mute:rgba(255,255,255,.72);--line:rgba(255,255,255,.14);
+  --fd:'Barlow Condensed','Arial Narrow',Impact,sans-serif;
+  --fb:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+#planos{scroll-margin-top:70px}
+body{margin:0;background:var(--ink);color:var(--white);font:17px/1.55 var(--fb);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+p{margin:0;text-wrap:pretty}
+h1,h2,h3{font-family:var(--fd);font-weight:800;line-height:.94;margin:0;text-transform:uppercase;text-wrap:balance}
+h2{font-size:clamp(42px,6.2vw,86px)}
+h3{font-size:clamp(26px,2.6vw,34px)}
+.cy{color:var(--cyan)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px))}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:40;padding-top:calc(env(safe-area-inset-top,0px) + 12px);transition:background .3s,backdrop-filter .3s}
+.top.solid{background:rgba(6,4,24,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .bar{display:flex;align-items:center;justify-content:space-between;min-height:62px;gap:16px}
+.logo{font-family:var(--fd);font-weight:900;font-size:36px;text-decoration:none;line-height:1}
+.logo i{font-style:normal;color:var(--cyan)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--cyan);color:var(--ink);border:0;font:800 16px var(--fb);text-decoration:none;cursor:pointer;transition:box-shadow .25s,transform .25s}
+.btn:hover{box-shadow:0 0 0 7px rgba(30,235,241,.2);transform:translateY(-1px)}
+.btn.sm{min-height:44px;padding:0 18px;font-size:15px}
+.btn.ghost{background:transparent;color:var(--white);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--cyan);color:var(--cyan)}
+.btn svg{width:20px;height:20px}
+
+/* cena */
+.scene{position:relative;height:420vh}
+.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:center;gap:4vw;padding:calc(env(safe-area-inset-top,0px) + 96px) max(20px,5vw) 40px}
+.stick::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 72% 50%,rgba(30,235,241,.13),transparent 70%),radial-gradient(80% 70% at 20% 100%,rgba(11,0,77,.9),transparent 70%);pointer-events:none}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(70% 70% at 70% 50%,#000,transparent);-webkit-mask-image:radial-gradient(70% 70% at 70% 50%,#000,transparent);opacity:var(--g,1)}
+.beats{position:relative;height:100%;z-index:2}
+.beat{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);opacity:0}
+.beat .eye{display:inline-block;font:700 13px var(--fb);letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);margin-bottom:18px}
+.beat h1{font-size:clamp(46px,5.4vw,86px)}
+.beat p{font-size:clamp(18px,1.6vw,21px);color:var(--mute);max-width:40ch;margin-top:20px}
+.beat .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;align-items:center}
+.beat .proof{font-size:14px;color:var(--mute);margin-top:16px}
+.beat .proof b{color:var(--white)}
+.hint{position:absolute;left:50%;transform:translateX(-50%);bottom:22px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);display:flex;gap:10px;align-items:center;z-index:3}
+.hint i{width:1px;height:34px;background:linear-gradient(var(--cyan),transparent);animation:drip 1.6s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* o site que se monta */
+.stage{position:relative;z-index:1;perspective:1400px;display:flex;justify-content:center}
+.dev{position:relative;width:min(100%,640px);aspect-ratio:16/11;border-radius:18px;background:rgba(10,8,48,.55);box-shadow:0 0 0 1px rgba(30,235,241,var(--fa,.35)),0 40px 120px -30px rgba(30,235,241,var(--gl,0));transform-style:preserve-3d;transform:rotateX(var(--rx,18deg)) rotateY(var(--ry,-22deg));overflow:hidden}
+.dev .chrome{position:absolute;inset:0 0 auto;height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;border-bottom:1px solid var(--line);font-size:12px;color:var(--mute)}
+.dev .chrome i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.22)}
+.dev .chrome span{margin-left:12px;padding:3px 12px;border-radius:999px;background:rgba(255,255,255,.07)}
+.canvas{position:absolute;inset:34px 0 0;}
+.blk{position:absolute;border-radius:10px;border:1.5px dashed rgba(30,235,241,.75);will-change:transform,opacity}
+.blk .fill{position:absolute;inset:0;border-radius:9px;opacity:var(--f,0);transition:none}
+.b-nav{left:5%;top:6%;width:90%;height:9%}
+.b-nav .fill{background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-between;padding:0 4%}
+.b-nav .fill b{font:900 clamp(14px,2vw,22px) var(--fd)}.b-nav .fill b i{font-style:normal;color:var(--cyan)}
+.b-nav .fill span{display:flex;gap:8px}.b-nav .fill span em{width:clamp(18px,3vw,34px);height:6px;border-radius:9px;background:rgba(255,255,255,.35)}
+.b-hero{left:5%;top:20%;width:52%;height:34%}
+.b-hero .fill{display:flex;flex-direction:column;justify-content:center;gap:8%;padding:0 6%}
+.b-hero .fill strong{font:900 clamp(18px,3.2vw,40px)/.9 var(--fd);text-transform:uppercase}
+.b-hero .fill strong i{font-style:normal;color:var(--cyan)}
+.b-hero .fill small{display:block;width:80%;height:6px;border-radius:9px;background:rgba(255,255,255,.3)}
+.b-img{left:60%;top:20%;width:35%;height:50%}
+.b-img .fill{background:conic-gradient(from 210deg at 60% 40%,#1eebf1,#0b004d,#5b3cff,#1eebf1);filter:saturate(1.1)}
+.b-img .fill::after{content:"";position:absolute;inset:0;border-radius:9px;background:radial-gradient(circle at 30% 70%,rgba(255,255,255,.35),transparent 45%)}
+.b-btn{left:5%;top:58%;width:26%;height:11%;border-radius:99px}
+.b-btn .fill{border-radius:99px;background:var(--cyan);display:flex;align-items:center;justify-content:center;font:800 clamp(9px,1.2vw,14px) var(--fb);color:var(--ink)}
+.b-c1,.b-c2,.b-c3{top:76%;width:28.6%;height:18%}
+.b-c1{left:5%}.b-c2{left:35.7%}.b-c3{left:66.4%}
+.b-c1 .fill,.b-c2 .fill,.b-c3 .fill{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px var(--line)}
+.blk.on{border-color:transparent}
+.cursor{position:absolute;width:26px;height:26px;left:0;top:0;z-index:5;opacity:0;pointer-events:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
+.ripple{position:absolute;width:60px;height:60px;border-radius:50%;border:2px solid var(--cyan);opacity:0;pointer-events:none;z-index:4}
+.wa-pop{position:absolute;right:5%;bottom:6%;z-index:6;display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:14px;background:#0f2a24;box-shadow:0 10px 30px rgba(0,0,0,.4);font-size:clamp(11px,1.2vw,14px);opacity:0;transform:translateY(14px)}
+.wa-pop b{display:block;color:#5cf2a2;font-size:.85em}
+
+@media(max-width:860px){
+  .scene{height:380vh}
+  .stick{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:start;gap:22px;padding-top:calc(env(safe-area-inset-top,0px) + 92px)}
+  .beats{height:clamp(250px,42svh,330px)}
+  .beat{top:0;transform:none}
+  .beat h1{font-size:clamp(44px,12.5vw,64px)}
+  .beat p{margin-top:12px;font-size:17px}
+  .beat .ctas{margin-top:18px}
+  .beats{height:100%}
+  .stage{position:absolute;left:20px;right:20px;bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+  .dev{width:min(100%,400px,calc((100svh - 470px)*1.45))}
+  .beat .ghost,.beat .m-hide{display:none}
+
+  .hint{display:none}
+}
+
+/* seções */
+section.blk2{padding:clamp(80px,12vw,150px) 0}
+.kicker{font:700 13px var(--fb);letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);margin-bottom:18px;display:block}
+.lead{font-size:clamp(18px,1.6vw,21px);color:var(--mute);max-width:58ch;margin-top:20px}
+.light{background:var(--paper);color:var(--ink)}
+.light .lead{color:#3a3560}
+.light .kicker{color:var(--navy)}
+
+.inc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:56px;background:rgba(11,0,77,.12);border-radius:22px;overflow:hidden}
+.inc div{background:var(--paper);padding:30px 28px;min-height:170px}
+.inc b{display:block;font:800 26px/1 var(--fd);text-transform:uppercase;margin-bottom:10px}
+.inc span{color:#3a3560;font-size:16px}
+.inc em{font-style:normal;display:block;font:900 42px/1 var(--fd);color:var(--navy);opacity:.25;margin-bottom:16px}
+@media(max-width:860px){.inc{grid-template-columns:1fr}.inc div{min-height:0}}
+
+/* planos */
+.tog{display:inline-flex;margin-top:40px;padding:5px;border-radius:999px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line);flex-wrap:wrap}
+.tog button{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:transparent;color:var(--mute);font:700 15px var(--fb);cursor:pointer}
+.tog button[aria-pressed=true]{background:var(--cyan);color:var(--ink)}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:28px}
+.plan{position:relative;padding:34px 32px;border-radius:24px;background:linear-gradient(160deg,rgba(11,0,77,.9),rgba(10,8,48,.6));box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column}
+.plan.hot{box-shadow:inset 0 0 0 1.5px var(--cyan),0 30px 90px -40px rgba(30,235,241,.55)}
+.plan .tag{position:absolute;top:20px;right:22px;font:800 12px var(--fb);letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:var(--cyan);color:var(--ink)}
+.plan h3{margin-bottom:6px}
+.plan .for{color:var(--mute);font-size:15px}
+.price{margin:28px 0 6px;font-family:var(--fd);font-weight:900;line-height:.9;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.price .x{font-size:26px;color:var(--mute);font-weight:800}
+.price .v{font-size:clamp(64px,7vw,92px)}
+.price .v small{font-size:.45em}
+.price .u{font-size:22px;color:var(--mute);font-weight:800}
+.sub{font-size:15px;color:var(--mute);min-height:46px}
+.plan ul{list-style:none;padding:0;margin:24px 0 30px;display:grid;gap:12px;font-size:16px}
+.plan li{display:flex;gap:12px;align-items:flex-start}
+.plan li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:radial-gradient(circle,var(--cyan) 35%,transparent 40%),rgba(30,235,241,.16)}
+.plan .btn{margin-top:auto}
+.fine{margin-top:22px;font-size:14px;color:var(--mute);max-width:80ch}
+@media(max-width:860px){.plans{grid-template-columns:1fr}.tog{display:grid;grid-template-columns:repeat(3,1fr);width:100%}.tog button{padding:0 6px;font-size:14px}}
+@media(max-width:860px) and (max-height:760px){.beat p:not(.proof){display:none}}
+
+/* passos */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:56px;counter-reset:s}
+.steps div{border-top:1.5px solid var(--line);padding-top:22px}
+.steps div::before{counter-increment:s;content:"0" counter(s);display:block;font:900 54px/1 var(--fd);color:var(--cyan);margin-bottom:14px}
+.steps b{display:block;font:800 24px/1.05 var(--fd);text-transform:uppercase;margin-bottom:8px}
+.steps span{color:var(--mute);font-size:16px}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* tráfego */
+.up{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;padding:clamp(34px,5vw,60px);border-radius:28px;background:var(--navy);box-shadow:inset 0 0 0 1px rgba(30,235,241,.3)}
+.up .old{text-decoration:line-through;color:var(--mute);font-size:20px}
+.up .new{font:900 clamp(56px,6vw,80px)/.9 var(--fd)}
+.up .new small{font-size:.4em;color:var(--mute)}
+@media(max-width:860px){.up{grid-template-columns:1fr;gap:20px}}
+
+/* faq */
+.faq{margin-top:44px;border-top:1px solid rgba(11,0,77,.15)}
+.faq details{border-bottom:1px solid rgba(11,0,77,.15)}
+.faq summary{list-style:none;cursor:pointer;padding:24px 44px 24px 0;position:relative;font:800 clamp(22px,2.2vw,28px)/1.1 var(--fd);text-transform:uppercase}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font:400 34px var(--fb);color:var(--navy);transition:transform .25s}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq p{padding:0 0 24px;color:#3a3560;max-width:70ch}
+
+/* final */
+.end{text-align:center;padding:clamp(100px,14vw,170px) 0}
+.end h2{font-size:clamp(48px,8vw,120px)}
+.end .lead{margin:22px auto 34px}
+footer{padding:34px 0 calc(34px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* barra fixa do celular */
+.dock{display:none}
+@media(max-width:860px){
+  .top .btn{display:none}
+  .dock{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:45;transform:translateY(140%);transition:transform .35s}
+  .dock.show{transform:none}
+  .dock .btn{width:100%;box-shadow:0 12px 34px rgba(0,0,0,.5)}
+  footer{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+}
+
+/* entradas ligadas à rolagem (só onde há suporte) */
+@supports (animation-timeline: view()){
+  .rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+  .rv-line{animation:wipe linear both;animation-timeline:view();animation-range:entry 10% cover 40%}
+}
+@keyframes rise{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media(prefers-reduced-motion:reduce){
+  .rv,.rv-line{animation:none!important}
+  .scene{height:auto}.stick{position:relative;height:auto;min-height:100svh}
+  .hint i{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap bar">
+    <a class="logo" href="/" aria-label="VDS, página inicial">vds<i>.</i></a>
+    <a class="btn sm" data-wa href="#">Quero meu site</a>
+  </div>
+</header>
+
+<main>
+<section class="scene" id="scene" aria-label="Apresentação">
+  <div class="stick">
+    <div class="grid-bg" aria-hidden="true"></div>
+    <div class="beats">
+      <div class="beat" data-in="0" data-out=".3">
+        <span class="eye">Sites e landing pages</span>
+        <h1>Seu site não precisa ser <span class="cy">igual aos outros.</span></h1>
+        <p>Movimento, ritmo e um botão que leva direto pro seu WhatsApp. Com manutenção inclusa.</p>
+        <div class="ctas"><a class="btn" data-wa href="#">Quero meu site</a><a class="btn ghost" href="#planos">Ver planos</a></div>
+        <p class="proof">A partir de <b>12x R$ 79</b> no plano anual</p>
+      </div>
+      <div class="beat" data-in=".34" data-out=".62">
+        <span class="eye">Do rascunho ao ar</span>
+        <h1>Cada seção pensada pra <span class="cy">virar conversa.</span></h1>
+        <p>Título claro, prova real, um único caminho até o contato. Nada de página bonita que não leva a lugar nenhum.</p>
+      </div>
+      <div class="beat" data-in=".66" data-out="1">
+        <span class="eye">O diferencial</span>
+        <h1>Feito por quem também <span class="cy">roda os anúncios.</span></h1>
+        <p>Eu cuido de mais de 13 contas de anúncio. Seu site já nasce com Pixel da Meta e Google Analytics, pronto pra receber tráfego.</p>
+        <div class="ctas m-hide"><a class="btn" data-wa href="#">Quero meu site</a></div>
+      </div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="dev" id="dev">
+        <div class="chrome"><i></i><i></i><i></i><span>seunegocio.com.br</span></div>
+        <div class="canvas" id="cv">
+          <div class="blk b-nav" data-k="0"><div class="fill"><b>sua<i>.</i>marca</b><span><em></em><em></em><em></em></span></div></div>
+          <div class="blk b-hero" data-k="1"><div class="fill"><strong>Seu negócio<br>em <i>movimento</i></strong><small></small></div></div>
+          <div class="blk b-img" data-k="2"><div class="fill"></div></div>
+          <div class="blk b-btn" data-k="3"><div class="fill">Falar no WhatsApp</div></div>
+          <div class="blk b-c1" data-k="4"><div class="fill"></div></div>
+          <div class="blk b-c2" data-k="5"><div class="fill"></div></div>
+          <div class="blk b-c3" data-k="6"><div class="fill"></div></div>
+          <div class="ripple" id="rip"></div>
+          <svg class="cursor" id="cur" viewBox="0 0 24 24"><path d="M4 2l16 9.5-7 1.6-3.6 6.9z" fill="#fff" stroke="#060418" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          <div class="wa-pop" id="pop"><svg width="26" height="26" viewBox="0 0 24 24" fill="#5cf2a2"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><div><b>Novo contato</b>Oi! Vi seu site e quero um orçamento.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="hint" aria-hidden="true"><i></i>Role pra ver</div>
+  </div>
+</section>
+
+<section class="blk2 light">
+  <div class="wrap">
+    <span class="kicker rv">O que vem no plano</span>
+    <h2 class="rv">Site no ar e <span style="color:var(--navy)">cuidado todo mês.</span></h2>
+    <p class="lead rv">Você não compra um arquivo e fica sozinho com ele. O site fica comigo, funcionando, e eu ajusto quando precisar.</p>
+    <div class="inc rv">
+      <div><em>01</em><b>Design exclusivo</b><span>Nada de template. Movimento, tipografia e cores da sua marca.</span></div>
+      <div><em>02</em><b>Domínio e hospedagem</b><span>Domínio .com.br no seu nome no 1º ano e hospedagem inclusa.</span></div>
+      <div><em>03</em><b>WhatsApp direto</b><span>Botão com mensagem pronta, do jeito que o cliente gosta de falar.</span></div>
+      <div><em>04</em><b>Pixel e Analytics</b><span>Rastreamento instalado. Você sabe de onde vem cada contato.</span></div>
+      <div><em>05</em><b>1 ajuste por mês</b><span>Trocar texto, foto, preço ou horário. É só me mandar.</span></div>
+      <div><em>06</em><b>Relatório mensal</b><span>Quantas pessoas visitaram e quantas clicaram pra falar com você.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk2" id="planos">
+  <div class="wrap">
+    <span class="kicker rv">Planos</span>
+    <h2 class="rv">Escolha como <span class="cy">quer pagar.</span></h2>
+    <div class="tog" role="group" aria-label="Forma de pagamento">
+      <button type="button" data-mode="anual" aria-pressed="true">Anual em 12x</button>
+      <button type="button" data-mode="mensal" aria-pressed="false">Mensal</button>
+      <button type="button" data-mode="pix" aria-pressed="false">Pix à vista</button>
+    </div>
+    <div class="plans">
+      <article class="plan">
+        <h3>Landing page</h3>
+        <p class="for">Uma página focada num serviço ou numa campanha.</p>
+        <div class="price" data-p="lp"></div>
+        <p class="sub" data-s="lp"></p>
+        <ul>
+          <li>1 página com cena em movimento</li>
+          <li>Botão de WhatsApp com mensagem pronta</li>
+          <li>Pixel da Meta e Google Analytics</li>
+          <li>Domínio, hospedagem e 1 ajuste por mês</li>
+        </ul>
+        <a class="btn" data-wa data-plan="Landing page" href="#">Quero a landing page</a>
+      </article>
+      <article class="plan hot">
+        <span class="tag">Mais completo</span>
+        <h3>Site completo</h3>
+        <p class="for">Até 5 páginas pra apresentar o negócio inteiro.</p>
+        <div class="price" data-p="site"></div>
+        <p class="sub" data-s="site"></p>
+        <ul>
+          <li>Até 5 páginas com menu animado</li>
+          <li>Cenas em movimento e seções sob medida</li>
+          <li>WhatsApp, Pixel da Meta e Google Analytics</li>
+          <li>Domínio, hospedagem e 1 ajuste por mês</li>
+        </ul>
+        <a class="btn" data-wa data-plan="Site completo" href="#">Quero o site completo</a>
+      </article>
+    </div>
+    <p class="fine" id="fine"></p>
+  </div>
+</section>
+
+<section class="blk2" style="padding-top:0">
+  <div class="wrap">
+    <span class="kicker rv">Como funciona</span>
+    <h2 class="rv">Simples do <span class="cy">começo ao fim.</span></h2>
+    <div class="steps">
+      <div class="rv"><b>Conversa rápida</b><span>Você me chama no WhatsApp e me conta do seu negócio.</span></div>
+      <div class="rv"><b>Briefing</b><span>Eu levanto textos, fotos e referências com você.</span></div>
+      <div class="rv"><b>Prévia em link</b><span>Você vê o site funcionando antes de ir pro ar e pede ajustes.</span></div>
+      <div class="rv"><b>No ar</b><span>Publico no seu domínio e sigo cuidando todo mês.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk2" style="padding-top:0">
+  <div class="wrap">
+    <div class="up rv">
+      <div>
+        <span class="kicker">Pra quem quer gente chegando</span>
+        <h2 style="font-size:clamp(38px,4.6vw,64px)">Site + anúncios <span class="cy">no mesmo lugar.</span></h2>
+        <p class="lead">Quem tem site com a VDS paga menos na gestão de tráfego no Meta e no Google. A verba dos anúncios é à parte, paga direto nas plataformas.</p>
+      </div>
+      <div>
+        <p class="old">R$ 1.200/mês</p>
+        <p class="new">R$ 800<small>/mês</small></p>
+        <a class="btn" data-wa data-plan="Site + gestão de tráfego" href="#" style="margin-top:20px">Quero os dois</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk2 light">
+  <div class="wrap">
+    <span class="kicker rv">Dúvidas</span>
+    <h2 class="rv">Antes de <span style="color:var(--navy)">você perguntar.</span></h2>
+    <div class="faq">
+      <details><summary>Como funciona o plano anual?</summary><p>São 12 parcelas no cartão de crédito, como uma compra parcelada. Fica mais barato que o mensal e cobre o site e a manutenção do ano inteiro.</p></details>
+      <details><summary>Posso cancelar?</summary><p>No mensal, sim, quando quiser, a partir do mês seguinte. No anual, o valor já foi parcelado no cartão, então ele vale pelos 12 meses. No fim do ano você escolhe se renova.</p></details>
+      <details><summary>O domínio fica no meu nome?</summary><p>Sim. O endereço do seu site é registrado no seu nome. Ele é seu.</p></details>
+      <details><summary>Preciso ter fotos e textos prontos?</summary><p>Não. Eu ajudo a montar os textos. Se você não tiver fotos boas, a gente vê junto: usar as que você tem, gravar com o meu iPhone aqui no Rio ou criar imagens pra cena.</p></details>
+      <details><summary>O site aparece no Google?</summary><p>O site sai com título, descrição e estrutura que o Google lê. Aparecer bem na busca também depende de tempo e de conteúdo, então eu não prometo posição.</p></details>
+      <details><summary>E se eu já tiver um site?</summary><p>Eu refaço no seu domínio atual. Só preciso do acesso de onde ele está registrado.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <h2 class="rv">Bora colocar seu negócio <span class="cy">em movimento?</span></h2>
+    <p class="lead rv">Me chama no WhatsApp. Em 5 minutos de conversa eu te digo qual plano faz sentido.</p>
+    <a class="btn rv" data-wa href="#">Quero meu site</a>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>VDS Gestão Inteligente · Penha, Rio de Janeiro · CNPJ 50.978.347/0001-81</span><a href="/">vdsmarketing.com.br</a></div></footer>
+
+<div class="dock" id="dock"><a class="btn" data-wa href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.3z"/></svg>Quero meu site</a></div>
+
+<script>
+(function(){
+  var WA = '5521996594525';
+  function waLink(plan){
+    var msg = plan ? 'Oi! Vi o anúncio dos sites e quero saber do plano ' + plan + '.' : 'Oi! Vi o anúncio dos sites e quero saber mais.';
+    return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
+  }
+  document.querySelectorAll('[data-wa]').forEach(function(a){
+    a.href = waLink(a.dataset.plan);
+    a.target = '_blank'; a.rel = 'noopener';
+    a.addEventListener('click', function(){
+      try{ if(window.fbq) fbq('track','Contact',{content_name:a.dataset.plan||'geral'}); }catch(e){}
+      try{ if(window.gtag) gtag('event','clique_whatsapp',{plano:a.dataset.plan||'geral'}); }catch(e){}
+    });
+  });
+
+  /* planos */
+  var P = {
+    anual:{lp:['12x','79',''],site:['12x','139',''],
+      s:{lp:'R$ 948 no ano, site e manutenção inclusos',site:'R$ 1.668 no ano, site e manutenção inclusos'},
+      fine:'Anual: 12 parcelas no cartão de crédito, valendo por 12 meses. Ao fim do período você escolhe se renova.'},
+    mensal:{lp:['','99','/mês'],site:['','169','/mês'],
+      s:{lp:'+ R$ 397 de entrada pra criação do site',site:'+ R$ 597 de entrada pra criação do site'},
+      fine:'Mensal: sem fidelidade. A entrada cobre a criação, e a mensalidade cobre domínio, hospedagem e manutenção.'},
+    pix:{lp:['','797',''],site:['','1.397',''],
+      s:{lp:'Pagamento único, com o 1º ano de manutenção incluso',site:'Pagamento único, com o 1º ano de manutenção incluso'},
+      fine:'Pix à vista: o menor valor. Cobre a criação e o primeiro ano de domínio, hospedagem e manutenção.'}
+  };
+  function setMode(m){
+    document.querySelectorAll('.tog button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.mode===m); });
+    ['lp','site'].forEach(function(k){
+      var p = P[m][k], el = document.querySelector('[data-p="'+k+'"]');
+      el.innerHTML = (p[0]?'<span class="x">'+p[0]+'</span>':'') + '<span class="v"><small>R$ </small>'+p[1]+'</span>' + (p[2]?'<span class="u">'+p[2]+'</span>':'');
+      document.querySelector('[data-s="'+k+'"]').textContent = P[m].s[k];
+    });
+    document.getElementById('fine').textContent = P[m].fine;
+  }
+  document.querySelectorAll('.tog button').forEach(function(b){ b.addEventListener('click', function(){ setMode(b.dataset.mode); }); });
+  setMode('anual');
+
+  /* header e barra fixa */
+  var top = document.getElementById('top'), dock = document.getElementById('dock');
+  function chrome(){
+    var y = scrollY;
+    top.classList.toggle('solid', y > 40);
+    dock.classList.toggle('show', y > innerHeight * .6);
+  }
+  addEventListener('scroll', chrome, {passive:true}); chrome();
+
+  /* cena: o site se monta com a rolagem */
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var scene = document.getElementById('scene'), dev = document.getElementById('dev');
+  var beats = [].slice.call(scene.querySelectorAll('.beat'));
+  var blks = [].slice.call(scene.querySelectorAll('.blk'));
+  var cur = document.getElementById('cur'), rip = document.getElementById('rip'), pop = document.getElementById('pop');
+  var grid = scene.querySelector('.grid-bg');
+  // posição de partida de cada bloco: espalhados em 3D
+  var start = [
+    {x:-60,y:-140,z:260,r:-14},{x:-180,y:40,z:340,r:9},{x:170,y:-90,z:420,r:16},
+    {x:-120,y:160,z:300,r:-20},{x:-60,y:220,z:200,r:12},{x:40,y:260,z:380,r:-8},{x:190,y:200,z:260,r:18}
+  ];
+  function clamp(v,a,b){return Math.min(b,Math.max(a,v))}
+  function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+  function seg(p,a,b){return clamp((p-a)/(b-a),0,1)}
+  function prog(){
+    var r = scene.getBoundingClientRect(), span = r.height - innerHeight;
+    return span > 0 ? clamp(-r.top/span,0,1) : 1;
+  }
+  var cp = 0;
+  function render(p){
+    // 1) blocos voam pro lugar (0 a .45), um atrás do outro
+    blks.forEach(function(b,i){
+      var t = ease(seg(p, .02 + i*.045, .26 + i*.045));
+      var s = start[i];
+      b.style.transform = 'translate3d('+(s.x*(1-t))+'px,'+(s.y*(1-t))+'px,'+(s.z*(1-t))+'px) rotate('+(s.r*(1-t))+'deg)';
+      b.style.opacity = .25 + .75*t;
+      // 2) preenchimento (cor) entra depois (.4 a .62)
+      var f = ease(seg(p, .38 + i*.025, .5 + i*.025));
+      b.style.setProperty('--f', f);
+      b.classList.toggle('on', f > .98);
+    });
+    // aparelho gira até ficar de frente
+    var turn = ease(seg(p, .05, .6));
+    dev.style.setProperty('--rx', (18*(1-turn))+'deg');
+    dev.style.setProperty('--ry', (-22*(1-turn))+'deg');
+    dev.style.setProperty('--fa', (.35*(1-turn)+.12).toFixed(3));
+    dev.style.setProperty('--gl', (.55*ease(seg(p,.55,.75))).toFixed(3));
+    grid.style.setProperty('--g', (1-.7*turn).toFixed(3));
+    // 3) cursor vai até o botão e clica (.7 a .86), aparece o contato (.84+)
+    var btn = blks[3], cv = document.getElementById('cv');
+    var bx = btn.offsetLeft + btn.offsetWidth*.6, by = btn.offsetTop + btn.offsetHeight*.55;
+    var c = ease(seg(p, .68, .82));
+    var sx = cv.clientWidth*.9, sy = cv.clientHeight*.95;
+    cur.style.opacity = seg(p,.66,.7) * (1 - seg(p,.95,1));
+    cur.style.transform = 'translate('+(sx+(bx-sx)*c)+'px,'+(sy+(by-sy)*c)+'px)';
+    var k = seg(p, .82, .9);
+    rip.style.left = (bx-30)+'px'; rip.style.top = (by-30)+'px';
+    rip.style.opacity = k>0&&k<1 ? (1-k) : 0;
+    rip.style.transform = 'scale('+(.3+1.4*k)+')';
+    var w = ease(seg(p, .86, .94));
+    pop.style.opacity = w; pop.style.transform = 'translateY('+(14*(1-w))+'px)';
+    // textos
+    beats.forEach(function(b){
+      var a = +b.dataset.in, z = +b.dataset.out, f = .06, o = 0;
+      if (p >= a && p <= z) o = Math.min(1, (p-a)/f, (z-p)/f);
+      if (a === 0 && p < f) o = 1;
+      if (z === 1 && p > 1-f) o = 1;
+      b.style.opacity = o;
+      b.style.visibility = o < .02 ? 'hidden' : 'visible';
+      b.style.marginTop = ((1-o)*24)+'px';
+    });
+  }
+  if (reduce){ render(1); return; }
+  (function loop(){
+    var t = prog();
+    cp += (t - cp) * .16;
+    if (Math.abs(t-cp) < .0005) cp = t;
+    render(cp);
+    requestAnimationFrame(loop);
+  })();
+})();
+</script>
+</body>
+</html>
