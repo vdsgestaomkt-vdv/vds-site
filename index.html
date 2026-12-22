@@ -2,6 +2,17 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1046512517786711');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1046512517786711&ev=PageView&noscript=1"></noscript>
+<!-- /Meta Pixel -->
 <title>VDS Gestão Inteligente</title>
 <meta name="description" content="VDS Gestão Inteligente: tráfego pago, social media, audiovisual e criação de sites e landing pages. Penha, Rio de Janeiro.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1111,6 +1122,14 @@ var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function loop(){if(!on||u||reduce)return;var m=v.scrollWidth-v.clientWidth;if(m<=0){return}
 pos=v.scrollLeft+0.6;if(pos>=m){return}v.scrollLeft=pos;requestAnimationFrame(loop)}
 bar()})})();
+</script>
+<script>
+/* Meta Pixel: clique em qualquer link do WhatsApp vira evento Contact */
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href*="wa.me"],a[data-wa]');
+  if(!a)return;
+  try{ if(window.fbq) fbq('track','Contact',{content_name:(a.textContent||'').trim().slice(0,60)||'whatsapp'}); }catch(err){}
+},true);
 </script>
 </body>
 </html>
