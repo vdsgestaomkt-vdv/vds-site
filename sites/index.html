@@ -68,7 +68,7 @@ h3{font-size:clamp(26px,2.6vw,34px)}
 
 /* o site que se monta */
 .stage{position:relative;z-index:1;perspective:1400px;display:flex;justify-content:center}
-.dev{position:relative;width:min(100%,640px);aspect-ratio:16/11;border-radius:18px;background:rgba(10,8,48,.55);box-shadow:0 0 0 1px rgba(30,235,241,var(--fa,.35)),0 40px 120px -30px rgba(30,235,241,var(--gl,0));transform-style:preserve-3d;transform:rotateX(var(--rx,18deg)) rotateY(var(--ry,-22deg));overflow:hidden}
+.dev{position:relative;container-type:inline-size;width:min(100%,640px);aspect-ratio:16/11;border-radius:18px;background:rgba(10,8,48,.55);box-shadow:0 0 0 1px rgba(30,235,241,var(--fa,.35)),0 40px 120px -30px rgba(30,235,241,var(--gl,0));transform-style:preserve-3d;transform:rotateX(var(--rx,18deg)) rotateY(var(--ry,-22deg));overflow:hidden}
 .dev .chrome{position:absolute;inset:0 0 auto;height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;border-bottom:1px solid var(--line);font-size:12px;color:var(--mute)}
 .dev .chrome i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.22)}
 .dev .chrome span{margin-left:12px;padding:3px 12px;border-radius:999px;background:rgba(255,255,255,.07)}
@@ -77,25 +77,25 @@ h3{font-size:clamp(26px,2.6vw,34px)}
 .blk .fill{position:absolute;inset:0;border-radius:9px;opacity:var(--f,0);transition:none}
 .b-nav{left:5%;top:6%;width:90%;height:9%}
 .b-nav .fill{background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-between;padding:0 4%}
-.b-nav .fill b{font:900 clamp(14px,2vw,22px) var(--fd)}.b-nav .fill b i{font-style:normal;color:var(--cyan)}
+.b-nav .fill b{font:900 clamp(7px,3.4cqw,22px) var(--fd)}.b-nav .fill b i{font-style:normal;color:var(--cyan)}
 .b-nav .fill span{display:flex;gap:8px}.b-nav .fill span em{width:clamp(18px,3vw,34px);height:6px;border-radius:9px;background:rgba(255,255,255,.35)}
 .b-hero{left:5%;top:20%;width:52%;height:34%}
 .b-hero .fill{display:flex;flex-direction:column;justify-content:center;gap:8%;padding:0 6%}
-.b-hero .fill strong{font:900 clamp(18px,3.2vw,40px)/.9 var(--fd);text-transform:uppercase}
+.b-hero .fill strong{font:900 clamp(9px,6.2cqw,40px)/.9 var(--fd);text-transform:uppercase}
 .b-hero .fill strong i{font-style:normal;color:var(--cyan)}
 .b-hero .fill small{display:block;width:80%;height:6px;border-radius:9px;background:rgba(255,255,255,.3)}
 .b-img{left:60%;top:20%;width:35%;height:50%}
 .b-img .fill{background:conic-gradient(from 210deg at 60% 40%,#1eebf1,#0b004d,#5b3cff,#1eebf1);filter:saturate(1.1)}
 .b-img .fill::after{content:"";position:absolute;inset:0;border-radius:9px;background:radial-gradient(circle at 30% 70%,rgba(255,255,255,.35),transparent 45%)}
 .b-btn{left:5%;top:58%;width:26%;height:11%;border-radius:99px}
-.b-btn .fill{border-radius:99px;background:var(--cyan);display:flex;align-items:center;justify-content:center;font:800 clamp(9px,1.2vw,14px) var(--fb);color:var(--ink)}
+.b-btn .fill{border-radius:99px;background:var(--cyan);display:flex;align-items:center;justify-content:center;font:800 clamp(5px,2.2cqw,14px) var(--fb);color:var(--ink);white-space:nowrap}
 .b-c1,.b-c2,.b-c3{top:76%;width:28.6%;height:18%}
 .b-c1{left:5%}.b-c2{left:35.7%}.b-c3{left:66.4%}
 .b-c1 .fill,.b-c2 .fill,.b-c3 .fill{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px var(--line)}
 .blk.on{border-color:transparent}
 .cursor{position:absolute;width:26px;height:26px;left:0;top:0;z-index:5;opacity:0;pointer-events:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
 .ripple{position:absolute;width:60px;height:60px;border-radius:50%;border:2px solid var(--cyan);opacity:0;pointer-events:none;z-index:4}
-.wa-pop{position:absolute;right:5%;bottom:6%;z-index:6;display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:14px;background:#0f2a24;box-shadow:0 10px 30px rgba(0,0,0,.4);font-size:clamp(11px,1.2vw,14px);opacity:0;transform:translateY(14px)}
+.wa-pop{position:absolute;right:5%;bottom:6%;z-index:6;display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:14px;background:#0f2a24;box-shadow:0 10px 30px rgba(0,0,0,.4);font-size:clamp(7px,2.2cqw,14px);opacity:0;transform:translateY(14px)}
 .wa-pop b{display:block;color:#5cf2a2;font-size:.85em}
 
 @media(max-width:860px){
@@ -107,8 +107,9 @@ h3{font-size:clamp(26px,2.6vw,34px)}
   .beat p{margin-top:12px;font-size:17px}
   .beat .ctas{margin-top:18px}
   .beats{height:100%}
-  .stage{position:absolute;left:20px;right:20px;bottom:calc(92px + env(safe-area-inset-bottom,0px))}
-  .dev{width:min(100%,400px,calc((100svh - 470px)*1.45))}
+  .stage{position:absolute;left:20px;right:20px;top:var(--st,auto);bottom:calc(92px + env(safe-area-inset-bottom,0px));align-items:center}
+  .dev{width:var(--dw,min(100%,400px,calc((100svh - 470px)*1.45)))}
+  .stage.tight{opacity:0;pointer-events:none}
   .beat .ghost,.beat .m-hide{display:none}
 
   .hint{display:none}
@@ -491,6 +492,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       b.style.marginTop = ((1-o)*24)+'px';
     });
   }
+  /* celular: o aparelho fica sempre abaixo do texto, sem sobrepor */
+  var stick = scene.querySelector('.stick'), beatsBox = scene.querySelector('.beats'), stage = scene.querySelector('.stage');
+  function fit(){
+    if (innerWidth > 860){ beatsBox.style.height=''; stage.style.removeProperty('--st'); dev.style.removeProperty('--dw'); stage.classList.remove('tight'); return; }
+    var h = 0; beats.forEach(function(b){ h = Math.max(h, b.offsetHeight); });
+    beatsBox.style.height = h + 'px';
+    var topPx = beatsBox.offsetTop + h + 28;
+    var bottomPx = parseFloat(getComputedStyle(stage).bottom) || 92;
+    var avail = stick.clientHeight - topPx - bottomPx;
+    stage.style.setProperty('--st', topPx + 'px');
+    var w = Math.min(stage.clientWidth, 400, avail * 0.82 * 16/11);
+    dev.style.setProperty('--dw', Math.max(0, w) + 'px');
+    stage.classList.toggle('tight', avail < 120);
+  }
+  addEventListener('resize', fit); addEventListener('load', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  fit();
   if (reduce){ render(1); return; }
   (function loop(){
     var t = prog();
